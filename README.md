@@ -1,0 +1,44 @@
+# SigmaOS-filesystem
+
+Filesystem metadata journal for SigmaOS — the durability half of the VFS
+contract. `SigmaOS-vfs` owns mount tables and path resolution; this component
+owns the write-ahead log that makes metadata operations crash-safe.
+
+## What it does
+
+- **Journal records** — binary-encoded ops (`create`, `unlink`, `rename`,
+  `write`, `setmeta`) with magic header, length prefix, and CRC-32 integrity.
+- **Transactions** — records carry a txn id and a commit flag; replay applies
+  only fully-committed transactions and discards torn tails.
+- **Persistent store** — append-only file (`O_APPEND`) with flush-on-commit;
+  `JournalStore::records()` decodes until the first corrupt record.
+- **Replay** — reconstructs live entries, directories, per-path metadata, and
+  write extents into a deterministic `StoreState`.
+
+## CLI
+
+```sh
+sigmaos-filesystem append <journal> <txn> create /path [dir] [--commit]
+sigmaos-filesystem append <journal> <txn> unlink /path
+sigmaos-filesystem append <journal> <txn> rename /from /to
+sigmaos-filesystem append <journal> <txn> write /path <offset> <len>
+sigmaos-filesystem append <journal> <txn> meta /path <key> <value>
+sigmaos-filesystem replay  <journal>
+sigmaos-filesystem records <journal>
+```
+
+## Build & test
+
+```sh
+cargo build
+cargo test
+cargo clippy --all-targets -- -D warnings
+cargo fmt --check
+```
+
+Std-only, `#![forbid(unsafe_code)]`, GPL-3.0-or-later.
+
+## See Also
+
+- `SigmaOS-vfs` — mount table, path normalization, VFS error model
+- `SigmaOS-storage-*` — block device and filesystem tool family
