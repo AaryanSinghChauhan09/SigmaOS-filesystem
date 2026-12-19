@@ -1,6 +1,6 @@
 ---
 name: sigmaos-filesystem-maintenance
-description: Maintain SigmaOS-filesystem (system): Filesystem metadata journal — append-only WAL with CRC-32 records, commit/abort transactions, crash-recovery replay, and persistent store. Complements SigmaOS-vfs (mount tables/path resolution) with the durability layer.
+description: "Maintain SigmaOS-filesystem (system): Filesystem metadata journal — append-only WAL with CRC-32 records, commit/abort transactions, crash-recovery replay, and persistent store. Complements SigmaOS-vfs (mount tables/path resolution) with the durability layer."
 ---
 
 # SigmaOS-filesystem Maintenance & Parity Skill
