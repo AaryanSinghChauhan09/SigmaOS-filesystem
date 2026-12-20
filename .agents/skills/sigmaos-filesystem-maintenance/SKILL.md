@@ -1,52 +1,56 @@
 ---
 name: sigmaos-filesystem-maintenance
-description: "Maintain SigmaOS-filesystem (system): Filesystem metadata journal — append-only WAL with CRC-32 records, commit/abort transactions, crash-recovery replay, and persistent store. Complements SigmaOS-vfs (mount tables/path resolution) with the durability layer."
+description: Maintenance rules, current status, competitor gap analysis, and verification gates for SigmaOS-filesystem.
 ---
 
-# SigmaOS-filesystem Maintenance & Parity Skill
+# SigmaOS-filesystem — Component Maintenance Skill
 
-Use this skill whenever modifying `SigmaOS-filesystem` code, manifests, tests, or documentation.
+Use this skill whenever modifying `SigmaOS-filesystem` code, tests, manifests, or documentation.
 
-## 1. Current Component Status (Observed)
+## 1. Component Identity
 
-- **Component:** `SigmaOS-filesystem` · **Version:** `0.1.0` · **Category:** `system` · **Maturity:** `Implemented`
-- **Primary Language:** `Rust` · **Source Files:** 7 (1046 non-empty LOC) · **Dedicated Test Files:** 0
-- **Rust Safety Guard (`#![forbid(unsafe_code)]`):** Yes
-- **Provides:** `filesystem-journal`
-- **Depends On:** None declared
-- **Test Evidence:** cargo test --offline: 13 tests pass; cargo clippy -D warnings clean; cargo fmt clean
-- **Next Milestone:** Integration with SigmaOS-vfs mount table and block-layer backends
+| Field | Value |
+|-------|-------|
+| **Name** | `SigmaOS-filesystem` |
+| **Kebab** | `filesystem` |
+| **Description** | Virtual filesystem layer, journaling & zero-copy paths |
+| **Version** | 0.1.0 |
+| **Kind** | component |
+| **Category** | System Services |
+| **Language** | rust |
+| **License** | GPL-3.0-or-later |
+| **Tier** | Tier 2 |
+| **Provides** | "vfs", "journaling", "zero-copy-io" |
+| **Depends on** | "SigmaOS-kernel" |
 
-## 2. Source of Truth
+## 2. Current Status
 
-- `COMPONENT.toml`: component contract (`provides`, `depends_on`), version, and maturity.
-- `STATUS.md` & `wiki/`: current working status, connections, and dated roadmap.
-- `tools-sigmaos.sh`: fleet interconnect hook.
-- Key source files: `src/crc32.rs`, `src/journal.rs`, `src/lib.rs`, `src/main.rs`, `src/ops.rs`, `src/replay.rs`, `src/store.rs`
+- **Working State:** Not recorded
+- **Maturity:** Not recorded
+- **Test Evidence:** Not recorded
+- **Next Milestone:** Not recorded
+- **CI Workflows:** Not recorded
+- **Git State:** Not recorded
 
-## 3. Domain Rules & Open-Source OS Parity (Storage, Filesystems & Snapshots)
+## 3. Rules & Guidelines
 
-- **Competitor Parity Benchmarks (Internal Reference Only):** Btrfs/ZFS snapshots, Snapper/Timeshift, Nix store immutability, Linux VFS/io_uring.
-- **SigmaOS Core Mandates:**
-  - **No Demo & No Stub:** ship real, tested code; never leave `todo!()` or dummy outputs.
-  - **SigmaOS Identity Only:** never leak upstream/external project names into shipped code, comments, or UI. Maintain `GPL-3.0-or-later`.
-  - **SOLID, GRASP & Systems Discipline:** Single Responsibility, Interface Segregation, Separation of Mechanism & Policy, Fail-Fast, Secure Defaults, DRY/KISS/YAGNI.
-  - **Git & Security Hygiene:** single `main` branch (feature branches only for isolated tests, merged after passing), zero hardcoded secrets, no stale tags/releases.
-- **Domain-Specific Rules:**
-  - Use atomic writes (temp file + sync + rename) and transactional rollback for metadata/snapshot operations.
-  - Guard against path traversal, symlink races, and partial-write corruption.
-  - Validate mount points, filesystem types, and free-space/quota preconditions fail-fast.
-  - Support dry-run inspection before destructive disk or snapshot operations.
+### 3.1 Non-Negotiable Directives (all SigmaOS repos)
 
-## 4. Known Gaps & Competitor Parity Checklist
+- **SigmaOS Identity Only:** No upstream distro names, trademarks, or project references in shipped code, CLI output, comments, or UI strings. Internal skills and gap matrices may name competitors for benchmarking only.
+- **No Demo, No Stub:** Every scaffold, `todo!()`, `unimplemented!()`, or dummy output must be real, tested, production-ready code before the work is considered done.
+- **No Unsafe Code:** Rust crates enforce `#![forbid(unsafe_code)]` at the crate root. Exceptions only for kernel/driver/FFI crates with explicit, justified, reviewed `unsafe` blocks.
+- **GPL-3.0-or-later:** All SigmaOS components carry `GPL-3.0-or-later`. Never introduce an incompatible license or strip license headers.
+- **Zero Hardcoded Secrets:** No API keys, tokens, passwords, or private keys in source, configuration files, or logs. Use environment variables or `SigmaOS-secret-manager`.
 
-- [ ] Add AAA tests for snapshot metadata, rollback recovery, and corrupt-state handling.
-- [ ] Verify integration with `90-sigmaos-snapshot.hook` and bootloader recovery entries.
-- [ ] Add `tests/` integration tests using Arrange-Act-Assert (AAA) and FIRST principles.
+### 3.2 Component-Specific Rules
 
-## 5. Mandatory Verification Gate
+### System Services Rules
+- **Init Agnostic:** Support swappable init backends (systemd, OpenRC, runit, s6) via COMPONENT.toml contracts.
+- **Service Isolation:** Each service runs in its own process group with least-privilege defaults.
+- **Dependency Ordering:** Declare service start/stop ordering explicitly; no implicit coupling.
+- **Health Checks:** Every service exposes a status/health endpoint for the supervisor.
 
-Run these checks before committing or marking any change done (never report a check as passing unless run on the final tree):
+### 3.3 Build & Test Commands
 
 ```sh
 cargo fmt --all -- --check
@@ -55,4 +59,47 @@ cargo build
 cargo test
 ```
 
-When `[contract]` (`provides` or `depends_on`) changes, also run `make verify` in `SigmaOS`.
+## 4. Competitor Gap Analysis
+
+Compare this component against open-source operating system equivalents. Never surface competitor names in shipped code or UI — use them only in internal skills, gap matrices, and wiki benchmarks.
+
+| Competitor OS | Equivalent Feature | SigmaOS Status | Gap | Action |
+|---------------|-------------------|----------------|-----|--------|
+| systemd | Unit management, dependency ordering | SigmaOS-systemd exists | Full systemd unit parity | Verify dependency ordering & enablement links |
+| OpenRC / runit / s6 | Swappable init contracts | Planned | No init abstraction layer | Add swappable init contracts in COMPONENT.toml |
+
+## 5. Verification Gate (before any commit)
+
+```sh
+cargo fmt --all -- --check
+cargo clippy --all-targets --all-features -- -D warnings
+cargo build
+cargo test
+```
+
+For `[contract]` (`provides` / `depends_on`) changes, also run:
+```sh
+make verify   # in sigmaos-work/SigmaOS/
+```
+
+## 6. Fleet Sync Requirements
+
+- Keep `COMPONENT.toml` truthful: `description` must not be a placeholder, `provides` and `depends_on` must be accurate.
+- Keep `AGENTS.md` current — must reference this skill and build/test commands.
+- Keep `tools-sigmaos.sh` functional (`info`, `test`, `build`, `check`, `status` commands).
+- Keep `wiki/` free of `$comp` placeholders; sync to GitHub Wiki (`SigmaOS.wiki.git`).
+- Keep `STATUS.md` dated and accurate.
+- Run `make verify` in `sigmaos-work/SigmaOS/` when `[contract]` fields change.
+
+## 7. How to Apply This Skill
+
+AI agents must load this skill before modifying `SigmaOS-filesystem`:
+
+```
+Load: ~/.agents/skills/sigmaos-universal-component-maintenance/SKILL.md
+Load: ~/.agents/skills/sigmaos-engineering-principles-extended/SKILL.md
+Load: .agents/skills/sigmaos-filesystem-maintenance/SKILL.md
+Load: skills/sigmaos-filesystem-maintenance/SKILL.md   (alternate path)
+```
+
+For domain-specific rules (Debian packaging, kernel development, desktop GUI, network protocols, security/auth, storage/filesystem), also load the matching domain skill from `~/.agents/skills/`.
