@@ -25,12 +25,12 @@ Use this skill whenever modifying `SigmaOS-filesystem` code, tests, manifests, o
 
 ## 2. Current Status
 
-- **Working State:** Not recorded
-- **Maturity:** Not recorded
-- **Test Evidence:** Not recorded
-- **Next Milestone:** Not recorded
-- **CI Workflows:** Not recorded
-- **Git State:** Not recorded
+- **Working State:** Implemented — see STATUS.md
+- **Maturity:** Implemented
+- **Test Evidence:** cargo test --offline: 13 tests pass; cargo clippy -D warnings clean; cargo fmt clean
+- **Next Milestone:** Integration with SigmaOS-vfs mount table and block-layer backends
+- **CI Workflows:** ci.yml, component-ci.yml
+- **Git State:** `main` @ 7b427e8; clean, pushed
 
 ## 3. Rules & Guidelines
 
