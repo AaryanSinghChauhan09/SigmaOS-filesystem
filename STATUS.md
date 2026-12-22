@@ -22,7 +22,7 @@
 - **Consolidation / Suite Status:** Standalone (not part of a consolidated suite in `CONSOLIDATION.toml`)
 - **Fleet Control Plane (`SigmaOS`):** `tools-sigmaos.sh` Present · `AGENTS.md` Present · `COMPONENTS.toml` Registered
 - **GitHub Wiki Staging (`wiki/`):** Present & Clean
-- **Reverse Dependents (6):** `SigmaOS-ISO`, `SigmaOS-desktop`, `SigmaOS-file-manager-system`, `SigmaOS-iso-builder`, `SigmaOS-live-installer`, `SigmaOS-system`
+- **Reverse Dependents (5):** `SigmaOS-ISO`, `SigmaOS-file-manager-system`, `SigmaOS-iso-builder`, `SigmaOS-live-installer`, `SigmaOS-system`
 - **Declared Dependencies (1, 0 unresolved):**
 - `SigmaOS-kernel` -> Resolved to sibling `SigmaOS-kernel` (Maturity: `Implemented`, LOC: 1135026)
 

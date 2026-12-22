@@ -8,7 +8,7 @@ SigmaOS-filesystem is a SigmaOS component. **Language:** rust · **Tier:** 2 · 
 
 **Provides:** `filesystem-journal`
 
-**Depends on:** (none)
+**Depends on:** `SigmaOS-kernel`
 
 **License:** GPL-3.0-or-later · **Maturity:** Implemented
 
