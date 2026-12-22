@@ -3,7 +3,7 @@ name = "sigmaos_filesystem"
 version = "0.1.0"
 edition = "2021"
 license = "GPL-3.0-or-later"
-description = "SigmaOS filesystem component — metadata journal (WAL), replay, and zero-copy path layer"
+description = "Filesystem metadata journal — append-only WAL with CRC-32 records, commit/abort transactions, crash-recovery replay, and persistent store. Complements SigmaOS-vfs (mount tables/path resolution) with the durability layer."
 repository = "https://github.com/AaryanSinghChauhan09/SigmaOS-filesystem"
 publish = false
 
