@@ -20,7 +20,7 @@ Use this skill whenever modifying `SigmaOS-filesystem` code, tests, manifests, o
 | **Language** | rust |
 | **License** | GPL-3.0-or-later |
 | **Tier** | Tier 2 |
-| **Provides** | "vfs", "journaling", "zero-copy-io" |
+| **Provides** | "filesystem-journal" |
 | **Depends on** | "SigmaOS-kernel" |
 
 ## 2. Current Status
