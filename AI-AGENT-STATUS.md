@@ -11,7 +11,7 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 - **Implementation:** Rust — 7 source file(s), ~1129 LOC + 1 shell script(s), ~76 LOC
 - **Language:** rust · **Maturity:** Implemented
 - **Tests:** `tests/` present · **CI workflows:** 2
-- **Last commit:** fix: sync depends_on contract with ACTIVE registry wiring (2026-12-22)
+- **Last commit:** docs(readme): add missing Depends-on section for contract dependencies (2026-12-23)
 - **Working tree:** clean
 
 ## Connection status
