@@ -38,6 +38,12 @@ cargo fmt --check
 
 Std-only, `#![forbid(unsafe_code)]`, GPL-3.0-or-later.
 
+## What's next
+
+- Declared next milestone: Integration with SigmaOS-vfs mount table and block-layer backends
+- Harden edge cases, extend differential tests against the reference behavior, and wire the component into the ISO image / dependent suites.
+- Agent entry points: `AGENTS.md` (rules), `STATUS.md` (current state + fleet connections), `COMPONENT.toml` (contract), `wiki/` (full docs).
+
 ## See Also
 
 - `SigmaOS-vfs` — mount table, path normalization, VFS error model
