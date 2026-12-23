@@ -48,3 +48,7 @@ Std-only, `#![forbid(unsafe_code)]`, GPL-3.0-or-later.
 
 - `SigmaOS-vfs` — mount table, path normalization, VFS error model
 - `SigmaOS-storage-*` — block device and filesystem tool family
+
+## Depends on
+
+- [SigmaOS-kernel](https://github.com/AaryanSinghChauhan09/SigmaOS-kernel) — Kernel component for SigmaOS — currently a minimal scaffold; see STATUS.md for maturity
