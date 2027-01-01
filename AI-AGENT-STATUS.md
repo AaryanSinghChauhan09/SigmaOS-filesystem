@@ -10,13 +10,13 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 - **Description:** Filesystem metadata journal — append-only WAL with CRC-32 records, commit/abort transactions, crash-recovery replay, and persistent store. Complements SigmaOS-vfs (mount tables/path resolution) with the durability layer.
 - **Implementation:** Rust — 7 source file(s), ~1129 LOC + 1 shell script(s), ~76 LOC
 - **Language:** rust · **Maturity:** Implemented
-- **Tests:** `tests/` present · **CI workflows:** 2
-- **Last commit:** docs(readme): sync See-Also tails with registry descriptions (2026-12-23)
+- **Tests:** no `tests/` dir · **CI workflows:** 2
+- **Last commit:** docs(wiki): add _Sidebar.md navigation generated from wiki pages (2027-01-01)
 - **Working tree:** clean
 
 ## Connection status
 
-- **Origin:** https://github.com/AaryanSinghChauhan09/SigmaOS-filesystem.git
+- **Origin:** https://github.com/AaryanSinghChauhan09/SigmaOS-filesystem
 - **Unpushed commits:** 0
 - **Registry:** declared in COMPONENTS.toml
 - **Interconnect:** `tools-sigmaos.sh` present
