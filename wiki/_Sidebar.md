@@ -1,6 +1,6 @@
 ## SigmaOS-filesystem
 
-- [Home](Home.md) — SigmaOS-filesystem Wiki
+- [Home](Home.md)
 - [filesystem_Wiki](filesystem_Wiki.md) — SigmaOS-filesystem Component Wiki
 
 ## Fleet
