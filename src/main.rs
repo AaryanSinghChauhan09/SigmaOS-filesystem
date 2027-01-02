@@ -1,3 +1,5 @@
+#![forbid(unsafe_code)]
+
 //! sigmaos-filesystem — filesystem journal CLI.
 //!
 //! Commands:
