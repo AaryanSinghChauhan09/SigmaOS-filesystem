@@ -1,6 +1,7 @@
 ## SigmaOS-filesystem
 
 - [Home](Home.md)
+- [Development-Plan](Development-Plan.md) — SigmaOS-filesystem — Development Plan
 - [filesystem_Wiki](filesystem_Wiki.md) — SigmaOS-filesystem Component Wiki
 
 ## Fleet
